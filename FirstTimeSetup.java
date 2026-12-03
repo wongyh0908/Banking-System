@@ -175,9 +175,11 @@ public class FirstTimeSetup {
         case 2:
           if (activeAccount instanceof CurrentAccount) {
             CurrentAccount current = (CurrentAccount) activeAccount;
-            System.out.printf("Available Funds : RM %.2f%n", current.getBalance() + current.getOverdraftLimit());
+            double availableFunds = Math.max(0.0, current.getBalance() + current.getOverdraftLimit());
+            System.out.printf("Available Funds : RM %.2f%n", availableFunds);
           } else {
-            System.out.printf("Available Funds : RM %.2f%n", activeAccount.getBalance());
+            double availableFunds = Math.max(0.0, activeAccount.getBalance());
+            System.out.printf("Available Funds : RM %.2f%n", availableFunds);
           }
           double withAmount = readPositiveDouble("Withdraw amount (RM): ");
           boolean withdrawSuccess = activeAccount.withdraw(withAmount);
@@ -244,7 +246,8 @@ public class FirstTimeSetup {
     if (account instanceof CurrentAccount) {
       CurrentAccount current = (CurrentAccount) account;
       System.out.printf("Overdraft Limit : RM %.2f%n", current.getOverdraftLimit());
-      System.out.printf("Total Available : RM %.2f%n", current.getBalance() + current.getOverdraftLimit());
+      double totalAvailable = Math.max(0.0, current.getBalance() + current.getOverdraftLimit());
+      System.out.printf("Total Available : RM %.2f%n", totalAvailable);
     } else if (account instanceof SavingsAccount) {
       SavingsAccount savings = (SavingsAccount) account;
       System.out.printf("Interest Rate   : %.2f%%%n", savings.getInterestRate());
